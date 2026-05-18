@@ -54,9 +54,25 @@ const turfSchema = new mongoose.Schema(
     // ── Available time slots ──────────────────────────────────────────────────
     // Format: "HH:MM-HH:MM", e.g. "06:00-07:00"
     availableSlots: {
-      type: [String],
-      default: [],
-    },
+  type: [String],
+  default: [
+    "6AM-7AM",
+    "7AM-8AM",
+    "8AM-9AM",
+    "9AM-10AM",
+    "10AM-11AM",
+    "11AM-12PM",
+    "12PM-1PM",
+    "1PM-2PM",
+    "2PM-3PM",
+    "3PM-4PM",
+    "4PM-5PM",
+    "5PM-6PM",
+    "6PM-7PM",
+    "7PM-8PM",
+    "8PM-9PM"
+  ]
+},
 
     // ── Soft-delete / visibility ─────────────────────────────────────────────
     isActive: {

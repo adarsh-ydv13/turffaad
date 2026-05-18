@@ -25,7 +25,7 @@ const {
 
 const { protect } = require("../middleware/auth.middleware");
 const { isOwner } = require("../middleware/owner.middleware");
-const { upload } = require("../config/cloudinary");
+const { upload } = require("../utils/cloudinary");
 
 // ── Public routes ─────────────────────────────────────────────────────────────
 router.get("/all", getAllTurfs);

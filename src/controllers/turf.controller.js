@@ -34,9 +34,11 @@ const createTurf = async (req, res) => {
       typeof amenities === "string" ? JSON.parse(amenities) : amenities || [];
 
     const parsedSlots =
-      typeof availableSlots === "string"
+  availableSlots
+    ? (typeof availableSlots === "string"
         ? JSON.parse(availableSlots)
-        : availableSlots || [];
+        : availableSlots)
+    : undefined;
 
     const turf = await Turf.create({
       ownerId: req.user._id,   // Set from JWT via auth middleware
@@ -44,7 +46,7 @@ const createTurf = async (req, res) => {
       location,
       pricePerHour: Number(pricePerHour),
       amenities: parsedAmenities,
-      availableSlots: parsedSlots,
+     ...(parsedSlots && { availableSlots: parsedSlots }),
       images: imageUrls,
     });
 
